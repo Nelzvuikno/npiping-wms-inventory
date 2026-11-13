@@ -1,0 +1,117 @@
+import { RoleType, WarehouseHub } from "@/types";
+
+export const RBAC_ROLES: {
+  role: RoleType;
+  label: string;
+  badgeColor: string;
+  badgeBg: string;
+  defaultAccess: "Web Portal" | "Handheld Scanner" | "Akses Ganda (Web + Scanner)";
+  description: string;
+}[] = [
+  {
+    role: "SuperAdmin",
+    label: "SuperAdmin",
+    badgeColor: "#B91C1C",
+    badgeBg: "#FEE2E2",
+    defaultAccess: "Akses Ganda (Web + Scanner)",
+    description: "Akses penuh konfigurasi sistem, user management, dan audit trail.",
+  },
+  {
+    role: "National Supply Chain Manager",
+    label: "National SCM Manager",
+    badgeColor: "#4338CA",
+    badgeBg: "#EEF2FF",
+    defaultAccess: "Web Portal",
+    description: "Monitoring makro rantai pasok 38 provinsi, agregasi nasional, dan SLA dermaga.",
+  },
+  {
+    role: "PPIC Logistics Planner",
+    label: "PPIC Logistics Planner",
+    badgeColor: "#1D4ED8",
+    badgeBg: "#DBEAFE",
+    defaultAccess: "Web Portal",
+    description: "Perencanaan alokasi stok nasional, mutasi STO, dan stock health DOI alert.",
+  },
+  {
+    role: "Quality Control (QC) Specialist",
+    label: "QC Specialist",
+    badgeColor: "#15803D",
+    badgeBg: "#DCFCE7",
+    defaultAccess: "Akses Ganda (Web + Scanner)",
+    description: "Inspeksi mutu FEFO, persetujuan e-BAP karantina, dan batch freeze kill-switch.",
+  },
+  {
+    role: "Supervisor Gudang Cabang",
+    label: "Supervisor Gudang",
+    badgeColor: "#B45309",
+    badgeBg: "#FEF3C7",
+    defaultAccess: "Akses Ganda (Web + Scanner)",
+    description: "Supervisi lantai gudang cabang, approval selisih, dan monitoring dermaga lokal.",
+  },
+  {
+    role: "Checker Inbound",
+    label: "Checker Inbound",
+    badgeColor: "#4B5563",
+    badgeBg: "#F3F4F6",
+    defaultAccess: "Handheld Scanner",
+    description: "Penerimaan fisik barang, bongkar truk, blind receiving, dan e-BAP selisih.",
+  },
+  {
+    role: "Picker / Packer Outbound",
+    label: "Picker / Packer",
+    badgeColor: "#4B5563",
+    badgeBg: "#F3F4F6",
+    defaultAccess: "Handheld Scanner",
+    description: "Wave picking S-Shape, packing verifikasi barcode, dan cetak resi pengiriman.",
+  },
+  {
+    role: "Koordinator Dispatch",
+    label: "Koordinator Dispatch",
+    badgeColor: "#4B5563",
+    badgeBg: "#F3F4F6",
+    defaultAccess: "Handheld Scanner",
+    description: "Konsolidasi staging dermaga, serah terima kurir 3PL, dan cross-docking.",
+  },
+];
+
+export const PROVINCIAL_HUBS_38: WarehouseHub[] = [
+  { id: "hub-nasional", code: "NAT-ALL", name: "Semua Gudang (Agregasi Nasional)", province: "Nasional", city: "Seluruh Indonesia", type: "National Hub", isNationalAccess: true },
+  { id: "hub-01", code: "HUB-ACEH", name: "DC Hub Banda Aceh", province: "Aceh", city: "Banda Aceh", type: "Regional Hub" },
+  { id: "hub-02", code: "HUB-SUMUT", name: "DC Hub Medan Belawan", province: "Sumatera Utara", city: "Medan", type: "Regional Hub" },
+  { id: "hub-03", code: "HUB-SUMBAR", name: "DC Hub Padang Teluk Bayur", province: "Sumatera Barat", city: "Padang", type: "Spoke Hub" },
+  { id: "hub-04", code: "HUB-RIAU", name: "DC Hub Pekanbaru Siak", province: "Riau", city: "Pekanbaru", type: "Regional Hub" },
+  { id: "hub-05", code: "HUB-JAMBI", name: "DC Hub Jambi Muaro", province: "Jambi", city: "Jambi", type: "Spoke Hub" },
+  { id: "hub-06", code: "HUB-SUMSEL", name: "DC Hub Palembang Boom Baru", province: "Sumatera Selatan", city: "Palembang", type: "Regional Hub" },
+  { id: "hub-07", code: "HUB-BENGKULU", name: "DC Hub Bengkulu Pulau Baai", province: "Bengkulu", city: "Bengkulu", type: "Spoke Hub" },
+  { id: "hub-08", code: "HUB-LAMPUNG", name: "DC Hub Bandar Lampung Panjang", province: "Lampung", city: "Bandar Lampung", type: "Regional Hub" },
+  { id: "hub-09", code: "HUB-BABEL", name: "DC Hub Pangkalpinang Pangkalbalam", province: "Kepulauan Bangka Belitung", city: "Pangkalpinang", type: "Spoke Hub" },
+  { id: "hub-10", code: "HUB-KEPRI", name: "DC Hub Batam Batu Ampar", province: "Kepulauan Riau", city: "Batam", type: "Regional Hub" },
+  { id: "hub-11", code: "HUB-DKI-1", name: "DC Hub Jakarta Barat Cengkareng", province: "DKI Jakarta", city: "Jakarta Barat", type: "National Hub" },
+  { id: "hub-12", code: "HUB-DKI-2", name: "DC Hub Jakarta Utara Marunda", province: "DKI Jakarta", city: "Jakarta Utara", type: "National Hub" },
+  { id: "hub-13", code: "HUB-JABAR-1", name: "DC Hub Bekasi Cikarang Gateway", province: "Jawa Barat", city: "Bekasi", type: "National Hub" },
+  { id: "hub-14", code: "HUB-JABAR-2", name: "DC Hub Bandung Gedebage", province: "Jawa Barat", city: "Bandung", type: "Regional Hub" },
+  { id: "hub-15", code: "HUB-JATENG-1", name: "DC Hub Semarang Tanjung Emas", province: "Jawa Tengah", city: "Semarang", type: "Regional Hub" },
+  { id: "hub-16", code: "HUB-JATENG-2", name: "DC Hub Solo Kartasura", province: "Jawa Tengah", city: "Surakarta", type: "Spoke Hub" },
+  { id: "hub-17", code: "HUB-DIY", name: "DC Hub Yogyakarta Sleman", province: "DI Yogyakarta", city: "Sleman", type: "Spoke Hub" },
+  { id: "hub-18", code: "HUB-JATIM-1", name: "DC Hub Surabaya Rungkut", province: "Jawa Timur", city: "Surabaya", type: "National Hub" },
+  { id: "hub-19", code: "HUB-JATIM-2", name: "DC Hub Sidoarjo Waru", province: "Jawa Timur", city: "Sidoarjo", type: "National Hub" },
+  { id: "hub-20", code: "HUB-BANTEN", name: "DC Hub Tangerang Cikupa", province: "Banten", city: "Tangerang", type: "Regional Hub" },
+  { id: "hub-21", code: "HUB-BALI", name: "DC Hub Denpasar Benoa", province: "Bali", city: "Denpasar", type: "Regional Hub" },
+  { id: "hub-22", code: "HUB-NTB", name: "DC Hub Mataram Lembar", province: "Nusa Tenggara Barat", city: "Mataram", type: "Spoke Hub" },
+  { id: "hub-23", code: "HUB-NTT", name: "DC Hub Kupang Tenau", province: "Nusa Tenggara Timur", city: "Kupang", type: "Spoke Hub" },
+  { id: "hub-24", code: "HUB-KALBAR", name: "DC Hub Pontianak Dwikora", province: "Kalimantan Barat", city: "Pontianak", type: "Regional Hub" },
+  { id: "hub-25", code: "HUB-KALTENG", name: "DC Hub Palangkaraya Bagendang", province: "Kalimantan Tengah", city: "Palangkaraya", type: "Spoke Hub" },
+  { id: "hub-26", code: "HUB-KALSEL", name: "DC Hub Banjarmasin Trisakti", province: "Kalimantan Selatan", city: "Banjarmasin", type: "Regional Hub" },
+  { id: "hub-27", code: "HUB-KALTIM", name: "DC Hub Balikpapan Kariangau", province: "Kalimantan Timur", city: "Balikpapan", type: "Regional Hub" },
+  { id: "hub-28", code: "HUB-KALTARA", name: "DC Hub Tarakan Malundung", province: "Kalimantan Utara", city: "Tarakan", type: "Spoke Hub" },
+  { id: "hub-29", code: "HUB-SULUT", name: "DC Hub Manado Bitung", province: "Sulawesi Utara", city: "Bitung", type: "Regional Hub" },
+  { id: "hub-30", code: "HUB-SULTENG", name: "DC Hub Palu Pantoloan", province: "Sulawesi Tengah", city: "Palu", type: "Spoke Hub" },
+  { id: "hub-31", code: "HUB-SULSEL", name: "DC Hub Makassar Daya Port", province: "Sulawesi Selatan", city: "Makassar", type: "National Hub" },
+  { id: "hub-32", code: "HUB-SULTRA", name: "DC Hub Kendari Bungkutoko", province: "Sulawesi Tenggara", city: "Kendari", type: "Spoke Hub" },
+  { id: "hub-33", code: "HUB-GORONTALO", name: "DC Hub Gorontalo Anggrek", province: "Gorontalo", city: "Gorontalo", type: "Spoke Hub" },
+  { id: "hub-34", code: "HUB-SULBAR", name: "DC Hub Mamuju Simboro", province: "Sulawesi Barat", city: "Mamuju", type: "Spoke Hub" },
+  { id: "hub-35", code: "HUB-MALUKU", name: "DC Hub Ambon Yos Sudarso", province: "Maluku", city: "Ambon", type: "Regional Hub" },
+  { id: "hub-36", code: "HUB-MALUT", name: "DC Hub Ternate Ahmad Yani", province: "Maluku Utara", city: "Ternate", type: "Spoke Hub" },
+  { id: "hub-37", code: "HUB-PAPUA", name: "DC Hub Jayapura Jayanti", province: "Papua", city: "Jayapura", type: "Regional Hub" },
+  { id: "hub-38", code: "HUB-PAPUABAR", name: "DC Hub Sorong Klalin", province: "Papua Barat Daya", city: "Sorong", type: "Spoke Hub" },
+];
